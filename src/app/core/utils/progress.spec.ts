@@ -1,4 +1,4 @@
-import { TaskStatus } from '../models/enums/project.enums';
+import { ProjectStage, TaskStatus } from '../models/enums/project.enums';
 import { PlanningTask } from '../models/interfaces/project.interfaces';
 import { addMonths, elapsedProgress, percentageOf, planningProgress } from './progress';
 
@@ -6,6 +6,7 @@ const task = (status: TaskStatus): PlanningTask => ({
   id: status,
   projectId: 'p',
   title: 't',
+  stage: ProjectStage.Strategy,
   dueDate: '2026-12-14',
   isHighlighted: false,
   sortOrder: 0,

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { TaskStatus } from '../../../core/models/enums/project.enums';
+import { ProjectStage, TaskStatus } from '../../../core/models/enums/project.enums';
 import { PlanningTask } from '../../../core/models/interfaces/project.interfaces';
 import { STAGE_LABELS, TASK_STATUS_LABELS } from '../../../core/models/labels';
 import { PlanningTaskRepository } from '../../../core/repositories/project.repositories';
@@ -11,32 +11,36 @@ import { FieldFormComponent } from '../forms/field-form.component';
 import { SectionComponent } from '../section.component';
 import { ProjectSection } from './project-section';
 
-const TASKS: CollectionConfig<PlanningTask> = {
+const taskConfig = (defaultStage: ProjectStage): CollectionConfig<PlanningTask> => ({
   noun: 'esta tarefa',
   addLabel: 'Nova tarefa',
   fields: [
     { key: 'title', label: 'Tarefa', type: 'text', maxLength: 120 },
+    { key: 'stage', label: 'Etapa', type: 'select', options: toOptions(STAGE_LABELS) },
     { key: 'dueDate', label: 'Data', type: 'date' },
     { key: 'status', label: 'Status', type: 'select', options: toOptions(TASK_STATUS_LABELS) },
     { key: 'isHighlighted', label: 'Destacar data em amarelo', type: 'checkbox' },
   ],
   defaults: () => ({
     title: '',
+    stage: defaultStage,
     dueDate: toBrasiliaIsoDate(new Date()),
     status: TaskStatus.NotStarted,
     isHighlighted: false,
   }),
-  toValues: ({ title, dueDate, status, isHighlighted }) => ({
+  toValues: ({ title, stage, dueDate, status, isHighlighted }) => ({
     title,
+    stage,
     dueDate,
     status,
     isHighlighted,
   }),
   toChanges: (values) => values,
   title: ({ title }) => title,
-  detail: ({ dueDate, status }) => `${formatDate(dueDate)} · ${TASK_STATUS_LABELS[status]}`,
+  detail: ({ stage, dueDate, status }) =>
+    `${STAGE_LABELS[stage]} · ${formatDate(dueDate)} · ${TASK_STATUS_LABELS[status]}`,
   reorder: (sortOrder) => ({ sortOrder }),
-};
+});
 
 @Component({
   selector: 'tsi-planning-section',
@@ -52,7 +56,7 @@ const TASKS: CollectionConfig<PlanningTask> = {
       <tsi-collection-editor
         heading="Checklist"
         [items]="data().tasks"
-        [config]="tasks"
+        [config]="tasks()"
         [repository]="repository"
       />
     </tsi-section>
@@ -61,7 +65,8 @@ const TASKS: CollectionConfig<PlanningTask> = {
 })
 export class PlanningSectionComponent extends ProjectSection {
   protected readonly repository = inject(PlanningTaskRepository);
-  protected readonly tasks = TASKS;
+  private readonly currentStage = computed(() => this.data().project.currentStage);
+  protected readonly tasks = computed(() => taskConfig(this.currentStage()));
   protected readonly fields = computed<Field[]>(() => [
     {
       key: 'currentStage',

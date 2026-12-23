@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  signal,
+} from '@angular/core';
 import { AccessType, ProjectStage, TaskStatus } from '../../../core/models/enums/project.enums';
 import { PlanningTask, Project } from '../../../core/models/interfaces/project.interfaces';
 import {
@@ -19,6 +26,10 @@ const STATUS_ICONS: Record<TaskStatus, IconName> = {
   [TaskStatus.NotStarted]: 'minus',
 };
 
+type SlideDirection = 'forward' | 'back';
+
+const STAGE_ORDER = Object.values(ProjectStage);
+
 @Component({
   selector: 'tsi-planning-card',
   imports: [PanelCardComponent, IconComponent, ProgressBarComponent, CountUpComponent],
@@ -34,10 +45,17 @@ export class PlanningCardComponent {
   protected readonly statusLabels = TASK_STATUS_LABELS;
   protected readonly statusIcons = STATUS_ICONS;
   protected readonly formatDate = formatDate;
-  protected readonly stages = Object.values(ProjectStage).map((stage) => ({
+  protected readonly stages = STAGE_ORDER.map((stage) => ({
     stage,
     label: STAGE_LABELS[stage],
   }));
+  protected readonly currentStage = computed(() => this.project().currentStage);
+  protected readonly selectedStage = linkedSignal(() => this.currentStage());
+  protected readonly direction = signal<SlideDirection>('forward');
+  protected readonly hasNavigated = signal(false);
+  protected readonly visibleTasks = computed(() =>
+    this.tasks().filter(({ stage }) => stage === this.selectedStage()),
+  );
   protected readonly progress = computed(() =>
     planningProgress(this.tasks(), this.project().progressOverride),
   );
@@ -49,4 +67,11 @@ export class PlanningCardComponent {
     const months = this.project().durationMonths;
     return `${months} ${months === 1 ? 'mês' : 'meses'}`;
   });
+
+  protected selectStage(stage: ProjectStage): void {
+    const isForward = STAGE_ORDER.indexOf(stage) >= STAGE_ORDER.indexOf(this.selectedStage());
+    this.direction.set(isForward ? 'forward' : 'back');
+    this.hasNavigated.set(true);
+    this.selectedStage.set(stage);
+  }
 }

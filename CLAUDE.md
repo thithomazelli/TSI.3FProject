@@ -63,14 +63,14 @@ Origem de cada elemento:
 
 | Elemento | Valor na imagem | Origem | Regra |
 |---|---|---|---|
-| Etapas | ESTRATÉGIA, **ANÁLISE**, EXECUÇÃO | E | indicador da etapa atual (`current_stage`), não são abas clicáveis — D1 |
+| Etapas | ESTRATÉGIA, **ANÁLISE**, EXECUÇÃO | E | abas clicáveis: filtram o checklist pela etapa, com slide. Abre na etapa atual (`current_stage`), marcada com um ponto — D1 |
 | Barra | 45% | C/E | tarefas concluídas ÷ total, com valor manual opcional — D2 |
 | Rodapé 1 | DATA DE INÍCIO 15/01/2027 | E | `start_date` |
 | Rodapé 2 | PROJETO 3F | E | mesmo campo do título |
 | Rodapé 3 | PROJETO FECHADO | E | `access_type`: Fechado, Aberto |
 | Rodapé 4 | DURAÇÃO 3 MESES | E | `duration_months` |
 
-Checklist (**E**: criar, editar, reordenar, excluir):
+Checklist (**E**: criar, editar, reordenar, excluir). Cada tarefa pertence a uma etapa (`stage`): as 3 primeiras a Estratégia, as 2 seguintes a Análise e Ajustes finos a Execução. A barra de progresso considera todas as etapas.
 
 | Tarefa | Data | Status | Data em destaque |
 |---|---|---|---|
@@ -179,7 +179,7 @@ Layout próprio, mesma identidade visual, priorizando legibilidade. Menu lateral
 | Tabela | Colunas principais |
 |---|---|
 | `projects` | `brand`, `name`, `status`, `reference_month`, `start_date`, `duration_months`, `access_type`, `current_stage`, `progress_override`, `accounts_target/created/active`, `members_active/capacity`, `community_type`, `market_status`, `liquidity`, `volatility`, `performance_bars numeric[]`, `mottos text[]` |
-| `planning_tasks` | `title`, `due_date`, `status`, `is_highlighted`, `sort_order` |
+| `planning_tasks` | `title`, `stage`, `due_date`, `status`, `is_highlighted`, `sort_order` |
 | `timeline_phases` | `name`, `description`, `start_date`, `end_date`, `status`, `sort_order` |
 | `discord_messages` | `content`, `sent_at` |
 | `performance_metrics` | `label`, `percentage`, `sort_order` |
@@ -190,7 +190,7 @@ Layout próprio, mesma identidade visual, priorizando legibilidade. Menu lateral
 - Listas de valores: `text` + `check`, códigos em inglês (`DONE`, `PENDING`, `NOT_STARTED`); a tradução fica no frontend.
 - RLS **ligado** em todas, com policies `poc_open_*` que liberam o papel `anon` e `grant` explícito. Para fechar o acesso, basta trocar essas policies.
 - `projects` não aceita insert nem delete pelo `anon`: ninguém apaga o painel inteiro com um clique.
-- SQL versionado em `supabase/migrations/`: `001_schema.sql` e `002_seed.sql` (valores da imagem). Execução manual no SQL Editor, como no FinTrack.
+- SQL versionado em `supabase/migrations/`: `001_schema.sql`, `002_seed.sql` (valores da imagem) e `003_task_stage.sql` (etapa das tarefas). Aplicado pelo conector do Supabase ou no SQL Editor.
 
 ---
 
@@ -283,7 +283,7 @@ Comandos: `npm start` · `npm test` · `npm run build` · `npm run format`
 
 | # | Dúvida que a imagem deixa | Decisão |
 |---|---|---|
-| D1 | ESTRATÉGIA / ANÁLISE / EXECUÇÃO são abas ou indicador? | Indicador da etapa atual, escolhido no admin |
+| D1 | ESTRATÉGIA / ANÁLISE / EXECUÇÃO são abas ou indicador? | Abas clicáveis que filtram as tarefas por etapa (revisto em 23/12/2026) |
 | D2 | A barra mostra 45%, mas 3 de 6 tarefas dão 50% | Automático, com valor manual opcional. Inicia em 45% manual, igual à imagem |
 | D3 | A fase 3 (a partir de 15/01) aparece como atual em 14/01 | Status manual, sem depender da data |
 | D4 | Os candles representam dados reais? | Decorativos na POC |

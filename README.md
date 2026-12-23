@@ -27,6 +27,7 @@ Angular 22 · TypeScript · SCSS · Supabase (PostgreSQL) · Jest · GitHub Acti
 2. No **SQL Editor**, execute nesta ordem:
    1. `supabase/migrations/001_schema.sql` (tabelas e permissões)
    2. `supabase/migrations/002_seed.sql` (dados iniciais)
+   3. `supabase/migrations/003_task_stage.sql` (etapa de cada tarefa)
 3. Preencha `src/environments/environment.ts` com a URL do projeto e a chave **publishable**.
 
 A chave publishable é pública por natureza. Nunca coloque no repositório a chave `secret`/`service_role` nem a senha do banco.

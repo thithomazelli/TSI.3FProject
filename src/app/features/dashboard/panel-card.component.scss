@@ -164,7 +164,12 @@ h2.stacked {
   }
 
   header {
+    flex-wrap: wrap;
     gap: 0.8rem;
+  }
+
+  h2 {
+    flex: 1;
   }
 
   h2 {

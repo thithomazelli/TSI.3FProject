@@ -43,6 +43,7 @@ export interface SortableItem extends ProjectItem {
 
 export interface PlanningTask extends SortableItem {
   title: string;
+  stage: ProjectStage;
   dueDate: string;
   status: TaskStatus;
   isHighlighted: boolean;

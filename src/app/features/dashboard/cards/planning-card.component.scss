@@ -8,15 +8,39 @@
   gap: 0.8rem;
   margin-left: 2.6rem;
 
-  li {
+  button {
+    position: relative;
     padding: 0.32rem 0.8rem;
+    border: 1px solid #16406f;
     border-radius: 0.6rem;
     background: linear-gradient(#0b2442, #061527);
     font-size: 1rem;
     text-transform: uppercase;
+    transition:
+      border-color 0.25s,
+      transform 0.3s var(--ease-out);
+  }
+
+  button:hover {
+    border-color: var(--color-cyan);
+    transform: translateY(-1px);
+  }
+
+  .current::after {
+    content: '';
+    position: absolute;
+    top: -0.22rem;
+    right: -0.22rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: 0.1rem solid var(--color-surface);
+    border-radius: 50%;
+    background: var(--color-cyan);
+    box-shadow: 0 0 0.6rem var(--color-cyan);
   }
 
   .active {
+    border-color: transparent;
     background: linear-gradient(#0a8cff, #0059e8);
     box-shadow: 0 0 1.1rem rgb(0 120 255 / 80%);
     color: #fff;
@@ -45,8 +69,30 @@
   }
 }
 
-.tasks {
+.stage-tasks {
+  --stage-shift: 1;
+  --entry-delay: 0.45s;
+  display: grid;
   flex: 1;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stage-tasks.back {
+  --stage-shift: -1;
+}
+
+.stage-tasks.navigated {
+  --entry-delay: 0.12s;
+}
+
+.tasks.leaving {
+  animation: stage-out 0.2s var(--ease-in) forwards;
+}
+
+.tasks {
+  grid-area: 1 / 1;
   min-height: 0;
   overflow: hidden auto;
   scrollbar-width: thin;
@@ -60,7 +106,7 @@
     height: 1.95rem;
     padding: 0 0.95rem 0 0.7rem;
     border-radius: 0.4rem;
-    animation: task-in 0.6s calc(0.45s + var(--index) * 70ms) var(--ease-out) backwards;
+    animation: task-in 0.6s calc(var(--entry-delay) + var(--index) * 70ms) var(--ease-out) backwards;
     transition: background 0.2s;
   }
 
@@ -174,7 +220,14 @@ time {
 @keyframes task-in {
   from {
     opacity: 0;
-    transform: translateX(-1.2rem);
+    transform: translateX(calc(var(--stage-shift) * 2.5rem));
+  }
+}
+
+@keyframes stage-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--stage-shift) * -2.5rem));
   }
 }
 
@@ -219,7 +272,14 @@ time {
 
 @media (max-width: 640px) {
   .stages {
-    display: none;
+    flex-basis: 100%;
+    margin: 0;
+
+    button {
+      flex: 1;
+      padding: 0.55rem 0.2rem;
+      font-size: 0.85rem;
+    }
   }
 
   .tasks li {
@@ -241,5 +301,22 @@ time {
 
   .facts {
     font-size: 0.88rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .tasks {
+    display: grid;
+    grid-auto-rows: minmax(1.95rem, 2.9rem);
+    align-content: start;
+
+    li {
+      height: 100%;
+    }
+  }
+
+  .title {
+    display: block;
+    align-content: center;
   }
 }
