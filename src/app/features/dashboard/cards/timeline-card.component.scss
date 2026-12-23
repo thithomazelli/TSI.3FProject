@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  min-height: 0;
+}
+
+.phases {
+  display: flex;
+  margin: 0.6rem 0 0.7rem;
+  padding-left: 0.6rem;
+
+  li {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 2.6rem 1fr;
+    line-height: 1.25;
+    text-transform: uppercase;
+    animation: phase-in 0.7s calc(0.6s + var(--index) * 130ms) var(--ease-out) backwards;
+  }
+
+  li:last-child {
+    flex: 0.72;
+  }
+}
+
+.marker {
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 0.12rem solid #405a7c;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+.DONE .marker {
+  border-color: transparent;
+  background: linear-gradient(#22a4ff, #0a74f5);
+  box-shadow: 0 0 0.8rem rgb(0 130 255 / 50%);
+  color: #00122b;
+}
+
+.CURRENT .marker {
+  position: relative;
+  border-color: #52efff;
+  background: radial-gradient(circle, #00e9ff 52%, transparent 58%);
+  box-shadow: 0 0 1.2rem rgb(0 225 254 / 85%);
+}
+
+.CURRENT .marker::after {
+  content: '';
+  position: absolute;
+  inset: -0.12rem;
+  border: 0.12rem solid var(--color-cyan);
+  border-radius: 50%;
+  animation: ping 2.2s ease-out infinite;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.arrow {
+  position: relative;
+  flex: 1;
+  height: 0.12rem;
+  margin-right: 1rem;
+  background: linear-gradient(90deg, #0a4fae, #14b8f0);
+  transform-origin: left;
+  animation: arrow-in 0.7s calc(0.9s + var(--index) * 130ms) var(--ease-out) backwards;
+}
+
+.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid #14b8f0;
+  border-width: 0.12rem 0.12rem 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.period,
+.description {
+  grid-column: 2;
+}
+
+.period {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.description {
+  font-weight: 600;
+}
+
+.CURRENT .description {
+  color: #5cefff;
+}
+
+@keyframes phase-in {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+}
+
+@keyframes arrow-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ping {
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@media (max-width: 860px) {
+  .phases {
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-left: 0;
+  }
+
+  .arrow {
+    display: none;
+  }
+}

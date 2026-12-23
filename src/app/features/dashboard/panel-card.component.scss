@@ -1,0 +1,173 @@
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0.8rem 1.15rem 0.75rem;
+  border: 0.1rem solid var(--color-border);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgb(12 58 110 / 28%), transparent 28%), var(--color-surface);
+  box-shadow: 0 0 1.1rem rgb(20 100 200 / 14%);
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    18rem circle at var(--pointer-x, 50%) var(--pointer-y, 0),
+    rgb(0 190 255 / 13%),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+:host(:hover) {
+  border-color: #6fb4ec;
+  box-shadow: 0 0 1.8rem rgb(0 140 255 / 32%);
+}
+
+:host(:hover)::before {
+  opacity: 1;
+}
+
+:host(.featured) {
+  border: 0.2rem solid transparent;
+  background:
+    linear-gradient(180deg, rgb(2 60 130 / 30%), transparent 24%) padding-box,
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    conic-gradient(
+        from var(--border-angle),
+        #0a6cff,
+        #1fd8ff 12%,
+        #dffaff 16%,
+        #1fd8ff 20%,
+        #0a6cff 34%,
+        #0a8cff 60%,
+        #1fd8ff 80%,
+        #0a6cff
+      )
+      border-box;
+  box-shadow:
+    0 0 1.6rem rgb(0 120 255 / 65%),
+    inset 0 0 1.4rem rgb(0 100 255 / 30%);
+  animation: border-orbit 9s linear infinite;
+}
+
+@keyframes border-orbit {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-right: 2.2rem;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 0.1rem solid #20a9bd;
+  border-radius: 0.45rem;
+  background: rgb(0 225 254 / 6%);
+  color: var(--color-cyan);
+  font-size: 1.2rem;
+}
+
+h2 {
+  font: 600 1.8rem/1 var(--font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h2 em {
+  background: linear-gradient(90deg, #2ecbff, #1f9dff);
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
+}
+
+h2.stacked {
+  font-size: 1.55rem;
+
+  em {
+    display: block;
+    font-size: 1.3rem;
+  }
+}
+
+.expand {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  width: 2.6rem;
+  height: 1.7rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  transition:
+    background 0.2s,
+    gap 0.3s var(--ease-out);
+
+  i {
+    width: 0.28rem;
+    height: 0.28rem;
+    border-radius: 50%;
+    background: #18b9d3;
+  }
+
+  &:hover {
+    gap: 0.36rem;
+    background: rgb(0 225 254 / 14%);
+  }
+}
+
+:host-context(dialog) .expand {
+  display: none;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+@media (max-width: 1279px) {
+  :host {
+    padding: 1rem;
+  }
+
+  header {
+    gap: 0.8rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,69 @@
+@if (store.snapshot(); as data) {
+  <ng-template #card let-id>
+    @switch (id) {
+      @case ('planning') {
+        <tsi-planning-card [project]="data.project" [tasks]="data.tasks" />
+      }
+      @case ('timeline') {
+        <tsi-timeline-card [phases]="data.phases" />
+      }
+      @case ('accounts') {
+        <tsi-accounts-card [project]="data.project" />
+      }
+      @case ('discord') {
+        <tsi-discord-card [project]="data.project" [messages]="data.messages" />
+      }
+      @case ('performance') {
+        <tsi-performance-card [metrics]="data.metrics" [bars]="data.project.performanceBars" />
+      }
+      @case ('files') {
+        <tsi-files-card [files]="data.files" />
+      }
+    }
+  </ng-template>
+
+  <tsi-dashboard-header
+    [brand]="data.project.brand"
+    [name]="data.project.name"
+    [latency]="store.latency()"
+  />
+
+  <div class="title">
+    <h1>{{ data.project.name }}</h1>
+    <span class="status">{{ statusLabel() }}</span>
+    <p>{{ period() }}</p>
+    @if (store.isStale()) {
+      <p class="stale" role="status">Sem conexão. Exibindo os últimos dados recebidos.</p>
+    }
+    <button type="button" class="present" (click)="focus.open('planning')">
+      ▶ <span>Apresentar</span>
+    </button>
+  </div>
+
+  <main>
+    <tsi-planning-card class="planning" [project]="data.project" [tasks]="data.tasks" />
+    <tsi-timeline-card class="timeline" [phases]="data.phases" />
+    <tsi-accounts-card class="accounts" [project]="data.project" />
+    <tsi-discord-card class="discord" [project]="data.project" [messages]="data.messages" />
+    <tsi-performance-card
+      class="performance"
+      [metrics]="data.metrics"
+      [bars]="data.project.performanceBars"
+    />
+    <tsi-files-card class="files" [files]="data.files" />
+  </main>
+
+  <tsi-dashboard-footer [project]="data.project" />
+  <tsi-focus-view [cardTemplate]="card" />
+} @else if (store.hasFailed()) {
+  <section class="message" role="alert">
+    <h1>Painel indisponível</h1>
+    <p>Não foi possível carregar os dados agora. Uma nova tentativa é feita a cada minuto.</p>
+    <button type="button" (click)="store.load()">Tentar agora</button>
+  </section>
+} @else {
+  <section class="message" role="status">
+    <span class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <p>Carregando painel</p>
+  </section>
+}

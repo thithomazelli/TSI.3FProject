@@ -1,0 +1,140 @@
+:host {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 7rem;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.grid line {
+  stroke: rgb(70 130 190 / 13%);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  fill: url(#average-area);
+  animation: fade-in 1.6s 1.6s backwards;
+}
+
+.average,
+.pulse {
+  fill: none;
+  stroke: #37c8ff;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.average {
+  opacity: 0.4;
+  animation: fade-in 1.4s 1.4s backwards;
+}
+
+.pulse {
+  stroke: #d5fbff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.045 1.2;
+  stroke-dashoffset: 0.05;
+  filter: drop-shadow(0 0 3px #00e1fe) drop-shadow(0 0 8px #00a8ff);
+  animation: travel 6s 2.4s linear infinite;
+}
+
+.hit {
+  fill: transparent;
+  transition: fill 0.25s;
+}
+
+.mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: candle-in 0.7s calc(0.7s + var(--index) * 22ms) var(--ease-out) backwards;
+  transition: filter 0.25s;
+
+  line {
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.blue .mark {
+  fill: url(#candle-blue);
+  stroke: none;
+
+  line {
+    stroke: #1d8dff;
+  }
+}
+
+.cyan .mark {
+  fill: url(#candle-cyan);
+
+  line {
+    stroke: #1fc4ff;
+  }
+}
+
+.silver .mark {
+  fill: url(#candle-silver);
+
+  line {
+    stroke: #a9c3e3;
+  }
+}
+
+.candle:hover {
+  .hit {
+    fill: rgb(0 190 255 / 12%);
+  }
+
+  .mark {
+    filter: brightness(1.35) drop-shadow(0 0 5px #00c8ff);
+  }
+}
+
+.candle:last-of-type .mark {
+  animation:
+    candle-in 0.7s calc(0.7s + var(--index) * 22ms) var(--ease-out) backwards,
+    breathe 2.4s 3s ease-in-out infinite;
+}
+
+small {
+  position: absolute;
+  right: 0;
+  bottom: -0.15rem;
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+@keyframes candle-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem) scaleY(0);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    filter: brightness(1.4) drop-shadow(0 0 7px #00c8ff);
+  }
+}
+
+@keyframes travel {
+  to {
+    stroke-dashoffset: -1.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+}

@@ -1,0 +1,102 @@
+<header>
+  <h2>{{ heading() }}</h2>
+  <button type="button" class="add" [disabled]="editor.busy()" (click)="edit(NEW_ITEM)">
+    <tsi-icon name="plus" />{{ config().addLabel }}
+  </button>
+</header>
+
+@if (editingId() === NEW_ITEM) {
+  <div class="editor" animate.leave="closing">
+    <tsi-field-form
+      submitLabel="Adicionar"
+      [fields]="config().fields"
+      [values]="editingValues()"
+      [groupValidator]="config().validator"
+      [cancellable]="true"
+      [busy]="editor.busy()"
+      (saved)="save($event)"
+      (cancelled)="editingId.set(null)"
+    />
+  </div>
+}
+
+<ul>
+  @for (item of items(); track item.id; let index = $index, first = $first, last = $last) {
+    <li animate.leave="closing">
+      <div class="row">
+        <p>
+          <strong>{{ config().title(item) }}</strong>
+          <small>{{ config().detail(item) }}</small>
+        </p>
+        @if (deletingId() === item.id) {
+          <div class="confirm" role="alert">
+            Excluir {{ config().noun }}?
+            <button
+              type="button"
+              class="danger"
+              [disabled]="editor.busy()"
+              (click)="remove(item.id)"
+            >
+              Excluir
+            </button>
+            <button type="button" (click)="deletingId.set(null)">Manter</button>
+          </div>
+        } @else {
+          <div class="tools">
+            @if (config().reorder) {
+              <button
+                type="button"
+                title="Mover para cima"
+                [attr.aria-label]="'Mover para cima: ' + config().title(item)"
+                [disabled]="first || editor.busy()"
+                (click)="move(index, -1)"
+              >
+                <tsi-icon name="up" />
+              </button>
+              <button
+                type="button"
+                title="Mover para baixo"
+                [attr.aria-label]="'Mover para baixo: ' + config().title(item)"
+                [disabled]="last || editor.busy()"
+                (click)="move(index, 1)"
+              >
+                <tsi-icon name="down" />
+              </button>
+            }
+            <button
+              type="button"
+              title="Editar"
+              [attr.aria-label]="'Editar: ' + config().title(item)"
+              (click)="edit(item.id)"
+            >
+              <tsi-icon name="edit" />
+            </button>
+            <button
+              type="button"
+              title="Excluir"
+              [attr.aria-label]="'Excluir: ' + config().title(item)"
+              (click)="deletingId.set(item.id)"
+            >
+              <tsi-icon name="trash" />
+            </button>
+          </div>
+        }
+      </div>
+      @if (editingId() === item.id) {
+        <div class="editor" animate.leave="closing">
+          <tsi-field-form
+            [fields]="config().fields"
+            [values]="editingValues()"
+            [groupValidator]="config().validator"
+            [cancellable]="true"
+            [busy]="editor.busy()"
+            (saved)="save($event)"
+            (cancelled)="editingId.set(null)"
+          />
+        </div>
+      }
+    </li>
+  } @empty {
+    <li class="empty">Nada cadastrado ainda. Use “{{ config().addLabel }}” para começar.</li>
+  }
+</ul>

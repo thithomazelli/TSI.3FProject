@@ -1,0 +1,64 @@
+<form [formGroup]="form()" (ngSubmit)="submit()" novalidate>
+  @for (field of fields(); track field.key) {
+    @let id = formId + '-' + field.key;
+    @let error = errors()[field.key];
+    <div class="field" [class]="field.type">
+      <label [for]="id">
+        {{ field.label }}
+        @if (field.type === 'range') {
+          <output>{{ form().controls[field.key].value }}</output>
+        }
+      </label>
+      @switch (field.type) {
+        @case ('select') {
+          <select [id]="id" [formControlName]="field.key">
+            @for (option of field.options; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        }
+        @case ('checkbox') {
+          <input type="checkbox" [id]="id" [formControlName]="field.key" />
+        }
+        @case ('number') {
+          <input
+            type="number"
+            [id]="id"
+            [formControlName]="field.key"
+            [step]="field.step ?? 1"
+            [attr.aria-invalid]="!!error"
+            [attr.aria-describedby]="id + '-help'"
+          />
+        }
+        @case ('range') {
+          <input
+            type="range"
+            [id]="id"
+            [formControlName]="field.key"
+            [min]="field.min ?? 0"
+            [max]="field.max ?? 100"
+          />
+        }
+        @default {
+          <input
+            [type]="field.type"
+            [id]="id"
+            [formControlName]="field.key"
+            [attr.aria-invalid]="!!error"
+            [attr.aria-describedby]="id + '-help'"
+          />
+        }
+      }
+      <small [id]="id + '-help'" [class.error]="error">{{ error ?? field.hint }}</small>
+    </div>
+  }
+  @for (message of groupErrors(); track message) {
+    <p class="group-error" role="alert">{{ message }}</p>
+  }
+  <div class="actions">
+    <button type="submit" class="primary" [disabled]="busy()">{{ submitLabel() }}</button>
+    @if (cancellable()) {
+      <button type="button" (click)="cancelled.emit()">Cancelar</button>
+    }
+  </div>
+</form>

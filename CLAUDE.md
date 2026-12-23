@@ -1,6 +1,6 @@
 # TSI.3FProject — Painel do Projeto 3F
 
-> **Status: PROPOSTA, aguardando aprovação.** Não implementar nada antes do aceite do escopo e das decisões da seção 9.
+> **Status: escopo aprovado em 23/12/2026**, com as decisões da seção 9 e o pedido de gráficos e animações de impacto (seção 5.1). Commits direto na `main`, autorizado pelo dono do projeto.
 
 Painel web da marca **UNDER É VIDA** para acompanhar o Projeto 3F: planejamento, fases, criação de contas Betfair dos alunos, comunidade no Discord, desempenho e arquivos.
 
@@ -149,7 +149,7 @@ Tudo digitado no admin. Integração com o Discord está fora da POC.
 | ◎ △ ☐ e marcas verticais | | D | |
 | Lemas | [ DISCIPLINA ] [ EVOLUÇÃO ] | E | `mottos` |
 
-Os menus `•••` dos cards são **D**: nenhuma ação foi especificada.
+Os menus `•••` dos cards abrem o card no **modo apresentação** (seção 5.1).
 
 ---
 
@@ -215,6 +215,17 @@ Tokens em `src/styles.scss`, amostrados da imagem e ajustáveis na implementaç�
 - Acessibilidade: contraste AA nos textos, foco visível, status nunca só por cor, respeito a `prefers-reduced-motion`.
 - Estados de carregando, vazio e erro. Nunca exibir dado fictício quando o banco falhar.
 
+### 5.1 Gráficos e movimento
+
+O painel precisa chamar a atenção em uma apresentação ao vivo, sem perder clareza.
+
+- **Gráficos**: gradiente e brilho neon, entrada animada em sequência, destaque ao passar o mouse. O de candles leva a etiqueta "Ilustrativo", porque não mostra dados reais.
+- **Entrada do painel**: cabeçalho desce, rodapé sobe, cards entram pelas laterais em sequência, números contam até o valor.
+- **Modo apresentação** (botão "Apresentar" ou `•••`): um card por vez em tela cheia. Setas do teclado ou botões avançam com slide na direção da navegação; Esc fecha com fade.
+- **Rotas** (View Transitions): fade entre painel e admin; slide entre telas do admin, para cima ou para baixo conforme a ordem do menu (`sectionOrder`).
+- Animar só `transform`, `opacity` e brilho. A atualização automática não repete a animação de entrada.
+- `prefers-reduced-motion` desliga os movimentos.
+
 ---
 
 ## 6. Estrutura e padrões de código
@@ -264,15 +275,13 @@ Padrões herdados do FinTrack:
 - Teste ou build com falha não publica; o site anterior continua no ar.
 - URL e chave **publishable** do Supabase ficam em `src/environments/`. São públicas por natureza. Chave `secret`/`service_role` e senha do banco **nunca** entram no repositório.
 
-Comandos: `npm start` · `npm test` · `npm run build`
+Comandos: `npm start` · `npm test` · `npm run build` · `npm run format`
 
 ---
 
-## 9. Decisões para aprovação
+## 9. Decisões aprovadas
 
-Sem objeção, vale a coluna "Proposta".
-
-| # | Dúvida que a imagem deixa | Proposta |
+| # | Dúvida que a imagem deixa | Decisão |
 |---|---|---|
 | D1 | ESTRATÉGIA / ANÁLISE / EXECUÇÃO são abas ou indicador? | Indicador da etapa atual, escolhido no admin |
 | D2 | A barra mostra 45%, mas 3 de 6 tarefas dão 50% | Automático, com valor manual opcional. Inicia em 45% manual, igual à imagem |

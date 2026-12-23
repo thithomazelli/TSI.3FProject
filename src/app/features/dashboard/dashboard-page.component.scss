@@ -1,0 +1,319 @@
+:host {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+:host::before,
+:host::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+:host::before {
+  inset: -20%;
+  background:
+    radial-gradient(36rem circle at 30% 30%, rgb(0 84 190 / 20%), transparent 70%),
+    radial-gradient(32rem circle at 78% 68%, rgb(0 130 170 / 14%), transparent 70%);
+  animation: aurora 22s ease-in-out infinite alternate;
+}
+
+:host::after {
+  inset: 0;
+  background:
+    linear-gradient(rgb(60 130 200 / 5%) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    linear-gradient(90deg, rgb(60 130 200 / 5%) 1px, transparent 1px) 0 0 / 3rem 3rem;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.2rem;
+  position: relative;
+  padding: 0.7rem 2.4rem 0.8rem 2.9rem;
+  animation: title-in 0.8s 0.15s var(--ease-out) backwards;
+
+  h1 {
+    background: linear-gradient(180deg, #fff 18%, #aab4c0 48%, #5c6672 54%, #dfe6ee 82%);
+    background-clip: text;
+    color: transparent;
+    font: 700 3.7rem/0.95 var(--font-display);
+    text-transform: uppercase;
+  }
+
+  p {
+    flex-basis: 100%;
+    color: #30dcdc;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .stale {
+    position: absolute;
+    right: 2.4rem;
+    bottom: 0.8rem;
+    color: var(--color-warning);
+    font-size: 0.9rem;
+    text-transform: none;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid #1b63c0;
+  border-radius: 0.6rem;
+  background: linear-gradient(#062a63, #041a40);
+  color: #35d5ff;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: currentColor;
+    animation: beacon 1.8s ease-in-out infinite;
+  }
+}
+
+.present {
+  position: absolute;
+  top: 1.4rem;
+  right: 2.1rem;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid #1b63c0;
+  border-radius: 0.7rem;
+  background: rgb(4 26 64 / 60%);
+  color: #bfeaff;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s,
+    transform 0.3s var(--ease-out);
+
+  &:hover {
+    background: linear-gradient(#0a84ff, #0055dd);
+    box-shadow: 0 0 1.4rem rgb(0 130 255 / 70%);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+}
+
+main {
+  display: grid;
+  gap: 0.9rem 1.4rem;
+  grid-template-areas:
+    'planning accounts accounts'
+    'planning discord discord'
+    'timeline discord discord'
+    'timeline performance files';
+  grid-template-columns: 886fr 314fr 292fr;
+  grid-template-rows: 14.1rem minmax(0, 7.3rem) minmax(0, 1fr) minmax(0, 11.5rem);
+  min-height: 0;
+  padding: 0 2.1rem 1.5rem 2.4rem;
+}
+
+.planning {
+  grid-area: planning;
+  --from: -3rem;
+}
+
+.timeline {
+  grid-area: timeline;
+  --from: -3rem;
+}
+
+.accounts {
+  grid-area: accounts;
+  --from: 3rem;
+}
+
+.discord {
+  grid-area: discord;
+  --from: 3rem;
+}
+
+.performance {
+  grid-area: performance;
+  --from: 3rem;
+}
+
+.files {
+  grid-area: files;
+  --from: 3rem;
+}
+
+main > * {
+  min-width: 0;
+  animation: card-in 0.9s var(--ease-out) backwards;
+}
+
+main > :nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+main > :nth-child(2),
+main > :nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+main > :nth-child(4) {
+  animation-delay: 0.44s;
+}
+
+main > :nth-child(5) {
+  animation-delay: 0.56s;
+}
+
+main > :nth-child(6) {
+  animation-delay: 0.68s;
+}
+
+.message {
+  grid-row: 1 / -1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.2rem;
+  padding: 2rem;
+  text-align: center;
+  animation: fade-in 0.5s;
+
+  h1 {
+    font: 700 2.6rem/1 var(--font-display);
+    text-transform: uppercase;
+  }
+
+  button {
+    padding: 0.7rem 1.6rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: linear-gradient(#0a84ff, #0055dd);
+    color: #fff;
+  }
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 4rem;
+
+  i {
+    width: 0.7rem;
+    height: 60%;
+    border-radius: 0.15rem;
+    background: var(--gradient-progress);
+    animation: loader 1s ease-in-out infinite;
+  }
+
+  @for $index from 1 through 5 {
+    i:nth-child(#{$index}) {
+      animation-delay: #{$index * 0.12}s;
+    }
+  }
+}
+
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translateX(-2rem);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+@keyframes beacon {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes aurora {
+  to {
+    transform: translate(5%, 4%) scale(1.08);
+  }
+}
+
+@keyframes loader {
+  50% {
+    transform: scaleY(1.6);
+  }
+}
+
+@media (min-width: 1280px) {
+  :host {
+    min-height: max(100vh, 48rem);
+  }
+}
+
+@media (max-width: 1279px) {
+  main {
+    grid-template-areas:
+      'planning planning'
+      'timeline timeline'
+      'accounts accounts'
+      'discord discord'
+      'performance files';
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    gap: 1rem;
+    padding: 0 1rem 1.5rem;
+  }
+
+  main > * {
+    --from: 0;
+    transform-origin: top;
+  }
+
+  .title {
+    padding: 1.2rem 1rem;
+
+    h1 {
+      font-size: 2.8rem;
+    }
+
+    .present {
+      right: 1rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
+
+    .stale {
+      position: static;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .present span {
+    display: none;
+  }
+
+  .title {
+    row-gap: 0.5rem;
+  }
+}

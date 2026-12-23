@@ -1,0 +1,164 @@
+dialog {
+  outline: none;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1.6rem 2rem;
+  overflow: hidden auto;
+  border: 0;
+  background: radial-gradient(circle at 50% 40%, rgb(6 44 96 / 92%), rgb(0 5 14 / 97%) 70%);
+  color: inherit;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.35s,
+    transform 0.45s var(--ease-out),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+button {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid #1d3a5c;
+  border-radius: 0.7rem;
+  background: #071627;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+
+  &:hover {
+    border-color: var(--color-cyan);
+  }
+
+  &.active {
+    border-color: transparent;
+    background: linear-gradient(#0a84ff, #0055dd);
+    box-shadow: 0 0 1.2rem rgb(0 120 255 / 70%);
+  }
+}
+
+.close,
+footer button {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.close {
+  margin-left: 1rem;
+}
+
+.stage {
+  --slide-shift: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 1rem 0;
+}
+
+.stage.back {
+  --slide-shift: -1;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  width: 100%;
+  animation: slide-in 0.55s 0.16s var(--ease-out) backwards;
+}
+
+.leaving {
+  animation: slide-out 0.22s var(--ease-in) forwards;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--slide-shift) * 22%));
+  }
+}
+
+@keyframes slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--slide-shift) * -22%));
+  }
+}
+
+@media (min-width: 1280px) {
+  .slide {
+    height: 27rem;
+    zoom: 1.6;
+  }
+
+  .planning {
+    width: 57rem;
+  }
+
+  .timeline {
+    width: 57rem;
+    height: 22rem;
+  }
+
+  .accounts,
+  .discord {
+    width: 42rem;
+    height: 16.5rem;
+    zoom: 2;
+  }
+
+  .performance,
+  .files {
+    width: 25rem;
+    height: 14rem;
+    zoom: 2.6;
+  }
+}
+
+@media (max-width: 1279px) {
+  dialog {
+    padding: 1rem;
+  }
+
+  nav button:not(.close, .active) {
+    display: none;
+  }
+
+  .close {
+    margin-left: auto;
+  }
+}

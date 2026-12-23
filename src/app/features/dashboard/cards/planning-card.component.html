@@ -1,0 +1,50 @@
+<tsi-panel-card cardId="planning" icon="target" heading="Planejamento geral" [featured]="true">
+  <ol cardActions class="stages" aria-label="Etapa atual do projeto">
+    @for (item of stages; track item.stage) {
+      <li
+        [class.active]="item.stage === project().currentStage"
+        [attr.aria-current]="item.stage === project().currentStage ? 'step' : null"
+      >
+        {{ item.label }}
+      </li>
+    }
+  </ol>
+
+  <div class="progress">
+    <tsi-progress-bar label="Progresso do planejamento" [value]="progress()" />
+    <strong><tsi-count-up [value]="progress()" />%</strong>
+  </div>
+
+  <ul class="tasks">
+    @for (task of tasks(); track task.id; let index = $index) {
+      <li [style.--index]="index">
+        <span class="checkbox" [class.checked]="task.status === TaskStatus.Done">
+          @if (task.status === TaskStatus.Done) {
+            <tsi-icon name="check" />
+          }
+        </span>
+        <span class="title">{{ task.title }}</span>
+        <time [attr.datetime]="task.dueDate" [class.highlighted]="task.isHighlighted">{{
+          formatDate(task.dueDate)
+        }}</time>
+        <span class="status" [class]="task.status" [title]="statusLabels[task.status]">
+          <tsi-icon [name]="statusIcons[task.status]" />
+          <span class="visually-hidden">{{ statusLabels[task.status] }}</span>
+        </span>
+      </li>
+    } @empty {
+      <li class="empty">Nenhuma tarefa cadastrada</li>
+    }
+  </ul>
+
+  <ul class="facts">
+    <li>
+      <tsi-icon name="calendar" />Data de início <b>{{ formatDate(project().startDate) }}</b>
+    </li>
+    <li><tsi-icon name="layers" />{{ project().name }}</li>
+    <li><tsi-icon [name]="accessIcon()" />{{ accessLabel() }}</li>
+    <li>
+      <tsi-icon name="timer" />Duração <b>{{ duration() }}</b>
+    </li>
+  </ul>
+</tsi-panel-card>
