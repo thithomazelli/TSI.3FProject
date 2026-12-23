@@ -18,7 +18,7 @@ import { CARD_LINKS, CardId, FocusStore } from './focus.store';
   template: `
     <dialog
       #dialog
-      autofocus
+      tabindex="-1"
       aria-label="Apresentação do painel"
       (close)="focus.close()"
       (keydown.arrowRight)="focus.next()"
@@ -71,7 +71,10 @@ export class FocusViewComponent {
   constructor() {
     effect(() => {
       const dialog = this.dialog().nativeElement;
-      if (this.focus.isOpen() && !dialog.open) dialog.showModal();
+      if (this.focus.isOpen() && !dialog.open) {
+        dialog.showModal();
+        dialog.focus();
+      }
       if (!this.focus.isOpen() && dialog.open) dialog.close();
     });
   }
